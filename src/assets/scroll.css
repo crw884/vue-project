@@ -1,0 +1,31 @@
+
+html {
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE/Edge */
+}
+html::-webkit-scrollbar {
+  display: none;                /* Chrome/Safari */
+}
+
+/* Трек */
+html::-webkit-scrollbar {
+  width: 8px;
+}
+/* Фон трека */
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* Ползунок */
+html::-webkit-scrollbar-thumb {
+  background: #cbd5e1;          /* slate-300 */
+  border-radius: 9999px;
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;          /* slate-400 */
+}
+
+/* Firefox — только цвет и толщина, без полного контроля */
+html {
+  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-width: thin;
+}

@@ -54,7 +54,7 @@ onMounted(() => {
     <div class="flex flex-row h-6/10 w-full ml-16 mr-16 items-center justify-end gap-2 pointer-events-auto">
       <template v-if="authStore.isAuthenticated">
         <Image
-          :src="authStore.user?.img ? authStore.user?.img  : 'avatar.jpg'"
+          :src="authStore.user?.img ? authStore.user?.img  : '/avatar.jpg'"
           class="w-8 h-8 shrink-0 overflow-hidden rounded-full"
           image-class="w-full h-full object-cover"
         />

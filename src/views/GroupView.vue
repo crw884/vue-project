@@ -7,12 +7,15 @@ import GroupCard from "@/components/cards/GroupCard.vue";
 import GroupCardSkeletonLoader from "@/components/skeletons/GroupCardSkeletonLoader.vue";
 import Button from'primevue/button'
 import router from "@/router";
-import { useConfirm } from "primevue/useconfirm";
-const confirm = useConfirm();
+import { useAuthStore } from "@/stores/auth.js";
+import EditGroupModal from "@/components/modals/EditGroupModal.vue";
 
+const authStore = useAuthStore();
 const route = useRoute();
+
 const group = ref(null);
 const loading = ref(true);
+const isEditModalOpen = ref(false);
 
 const groupId = computed(() => Number(route.params.id));
 
@@ -33,33 +36,15 @@ onMounted(async () => {
 watch(groupId, fetchGroup);
 
 const handleCreatePost = () => {
-  router.push({ name: "post-create", query: { groupId: groupId.value } });
+  router.push({ name: "post-create", params: { id: groupId.value } });
 };
 
-const handleDeleteGroup = () => {
-  confirm.require({
-    message: `Удалить группу «${group.value?.name}»?`,
-    header: "Подтверждение удаления",
-    icon: "pi pi-exclamation-triangle",
-    rejectProps: {
-      label: "Отмена",
-      severity: "secondary",
-      outlined: true
-    },
-    acceptProps: {
-      label: "Удалить",
-      severity: "danger"
-    },
-    accept: async () => {
-      try {
-        await groupsApi.delete(groupId.value);
-        router.push({ name: "groups" });
-      } catch (e) {
-        console.error("Ошибка удаления группы:", e.message);
-        alert("Не удалось удалить группу");
-      }
-    }
-  });
+const handleUpdated = (updated) => {
+  group.value = { ...group.value, ...updated };
+};
+
+const handleDeleted = () => {
+  router.push({ name: "groups" });
 };
 </script>
 
@@ -74,11 +59,24 @@ const handleDeleteGroup = () => {
       </div>
       <div v-else class="basis-1/3 shrink-0 min-w-0 gap-3 flex flex-col">
         <GroupCard :group="group"/>
-        <div class="flex flex-row gap-3">
+        <div class="flex flex-row gap-3" v-if="authStore.user.id === group.user.id">
           <Button class="w-full" label="Добавить пост" @click="handleCreatePost"></Button>
-          <Button class="w-full" label="Удалить группу" @click="handleDeleteGroup" severity="danger"></Button>
+          <Button
+            class="w-full"
+            label="Редактировать"
+            severity="info"
+            @click="isEditModalOpen = true"
+          />
         </div>
       </div>
     </div>
   </div>
+
+  <EditGroupModal
+    :isOpen="isEditModalOpen"
+    :group="group"
+    @close="isEditModalOpen = false"
+    @updated="handleUpdated"
+    @deleted="handleDeleted"
+  />
 </template>

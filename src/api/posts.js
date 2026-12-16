@@ -12,4 +12,8 @@ export const postsApi = {
   async getByGroup(group_id, params = {}) {
     return await apiClient.get('/posts', { params: { group_id, ...params } })
   },
+
+  async create(data) {
+    return await apiClient.post('/posts', data)
+  },
 }

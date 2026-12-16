@@ -6,6 +6,8 @@ import GroupView from "@/views/GroupView.vue";
 import UsersView from "@/views/UsersView.vue";
 
 import { useAuthStore } from '@/stores/auth'
+import GroupCreateView from "@/views/GroupCreateView.vue";
+import PostCreateView from "@/views/PostCreateView.vue";
 
 const routes = [
   {
@@ -31,13 +33,13 @@ const routes = [
   {
     path: '/groups/:id/create',
     name: 'post-create',
-    component: GroupView,
+    component: PostCreateView,
     meta: { requiresAuth: true },
   },
   {
     path: '/groups/create',
     name: 'group-create',
-    component: GroupView,
+    component: GroupCreateView,
     meta: { requiresAuth: true },
   },
 ]

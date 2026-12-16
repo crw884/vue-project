@@ -4,6 +4,11 @@ import GroupCard from "@/components/cards/GroupCard.vue";
 import GroupCardSkeletonLoader from "@/components/skeletons/GroupCardSkeletonLoader.vue";
 import { groupsApi } from "@/api/groups";
 import SearchInput from "@/components/form/SearchInput.vue";
+import Button from "primevue/button";
+import router from "@/router";
+import { useAuthStore } from "@/stores/auth.js";
+
+const authStore = useAuthStore();
 
 const groups = ref([]);
 const searchQuery = ref("");
@@ -41,7 +46,11 @@ const filteredGroups = computed(() => {
 <template>
   <main class="h-full py-6 px-4">
     <div class="max-w-xl mx-auto flex flex-col gap-4">
-      <search-input v-model="searchQuery" placeholder="Поиск групп..." class="w-full"/>
+      <div class="w-full flex flex-row gap-2 items-center">
+        <search-input v-model="searchQuery" placeholder="Поиск групп..." class="w-full" />
+        <Button v-if="authStore.isAuthenticated" class="w-1/3 h-2/3" label="Создать группу" @click="router.push({name: 'group-create'})"></Button>
+      </div>
+
 
       <template v-if="loading">
         <group-card-skeleton-loader v-for="n in 3" :key="`skeleton-${n}`" />

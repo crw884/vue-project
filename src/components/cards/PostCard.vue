@@ -2,6 +2,8 @@
 import { Image } from "primevue";
 import { timeAgo } from '@/utils/timeAgo'
 
+const baseUrl = import.meta.env.BASE_URL
+
 defineProps({
   post: Object,
 });
@@ -14,7 +16,7 @@ defineProps({
     <header class="flex items-center gap-3">
       <Image
         v-if="post.group.img"
-        :src="post.group.img"
+        :src="`${baseUrl}${post.group.img.replace(/^\//, '')}`"
         class="w-10 h-10 shrink-0 overflow-hidden rounded-full"
         image-class="w-full h-full object-cover"
       />
@@ -32,7 +34,7 @@ defineProps({
 
     <Image
       v-if="post.img"
-      :src="post.img"
+      :src="`${baseUrl}${post.img.replace(/^\//, '')}`"
       alt=""
       class="w-full overflow-hidden rounded-xl"
       image-class="w-full h-auto object-cover"
@@ -41,7 +43,7 @@ defineProps({
 
     <audio
       v-if="post.audio"
-      :src="post.audio"
+      :src="`${baseUrl}${post.audio.replace(/^\//, '')}`"
       controls
       class="w-full"
     ></audio>

@@ -1,6 +1,8 @@
 <script setup>
 import { Image } from "primevue";
 
+const baseUrl = import.meta.env.BASE_URL
+
 defineProps({
   user: Object,
 });
@@ -12,7 +14,7 @@ defineProps({
   >
     <header class="flex items-center gap-3">
       <Image
-        :src="user.img ? user.img : 'avatar.jpg'"
+        :src="`${baseUrl}${(user.img || 'avatar.jpg').replace(/^\//, '')}`"
         class="w-10 h-10 shrink-0 overflow-hidden rounded-full"
         image-class="w-full h-full object-cover"
       />

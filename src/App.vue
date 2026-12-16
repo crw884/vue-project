@@ -7,8 +7,11 @@ import { Image } from "primevue";
 import ConfirmDialog from 'primevue/confirmdialog'
 import { Toast } from "primevue";
 import { useAppToast } from '@/composables/useAppToast';
+
 const toast = useAppToast();
 const authStore = useAuthStore();
+const baseUrl = import.meta.env.BASE_URL
+
 onMounted(() => {
   authStore.checkAuth();
 });
@@ -16,7 +19,7 @@ onMounted(() => {
 
 <template>
   <div class="header fixed top-0 left-0 z-50 flex h-34 w-full pointer-events-none">
-    <img alt="logo" src="/logo.png" class="h-32 mt-2 ml-3 sm:inline hidden pointer-events-auto"/>
+    <img alt="logo" :src="`${baseUrl}logo.png`" class="h-32 mt-2 ml-3 sm:inline hidden pointer-events-auto"/>
     <div class="flex ml-10 mr-10 h-6/10 items-center pointer-events-auto">
       <ul class="flex flex-row gap-5">
         <li>
@@ -54,7 +57,7 @@ onMounted(() => {
     <div class="flex flex-row h-6/10 w-full ml-16 mr-16 items-center justify-end gap-2 pointer-events-auto">
       <template v-if="authStore.isAuthenticated">
         <Image
-          :src="authStore.user?.img ? authStore.user?.img  : '/avatar.jpg'"
+          :src="`${baseUrl}${(authStore.user?.img || 'avatar.jpg').replace(/^\//, '')}`"
           class="w-8 h-8 shrink-0 overflow-hidden rounded-full"
           image-class="w-full h-full object-cover"
         />
@@ -95,7 +98,7 @@ onMounted(() => {
 </template>
 
 <style scoped>
-  .header{
-    background: linear-gradient(to bottom, #013567 59%, #ffffff00 60%, #ffffff00 100%);
-  }
+.header{
+  background: linear-gradient(to bottom, #013567 59%, #ffffff00 60%, #ffffff00 100%);
+}
 </style>

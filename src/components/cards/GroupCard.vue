@@ -1,6 +1,8 @@
 <script setup>
 import { Image } from "primevue";
 
+const baseUrl = import.meta.env.BASE_URL
+
 defineProps({
   group: Object,
 });
@@ -13,7 +15,7 @@ defineProps({
     <header class="flex items-center gap-3">
       <Image
         v-if="group.img"
-        :src="group.img"
+        :src="`${baseUrl}${group.img.replace(/^\//, '')}`"
         class="w-10 h-10 shrink-0 overflow-hidden rounded-full"
         image-class="w-full h-full object-cover"
       />

@@ -59,7 +59,10 @@ const handleDeleted = () => {
       </div>
       <div v-else class="basis-1/3 shrink-0 min-w-0 gap-3 flex flex-col">
         <GroupCard :group="group"/>
-        <div class="flex flex-row gap-3" v-if="authStore.user.id === group.user.id">
+        <div
+          class="flex flex-row gap-3"
+          v-if="authStore.user?.id === group?.user?.id"
+        >
           <Button class="w-full" label="Добавить пост" @click="handleCreatePost"></Button>
           <Button
             class="w-full"

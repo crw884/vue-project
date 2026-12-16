@@ -25,6 +25,3 @@ npm run build
 ```sh
 npm run lint
 ```
-
-### GithubPages
-https://crw884.github.io/vue-project

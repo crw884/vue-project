@@ -66,7 +66,7 @@ const submit = async () => {
         label="Создать"
         icon="pi pi-plus"
         :loading="loading"
-        :disabled="!form.name.trim()"
+        :disabled="!form.name.trim() || loading"
       />
     </form>
   </div>

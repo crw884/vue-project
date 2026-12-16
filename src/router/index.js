@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import MainPageView from "@/views/MainPageView.vue";
 import GroupsView from "@/views/GroupsView.vue";
-import PostsView from "@/views/PostsView.vue";
+import GroupView from "@/views/GroupView.vue";
 import UsersView from "@/views/UsersView.vue";
 
 import { useAuthStore } from '@/stores/auth'
@@ -26,18 +26,18 @@ const routes = [
   {
     path: '/groups/:id',
     name: 'posts',
-    component: PostsView
+    component: GroupView
   },
   {
-    path: '/posts/create',
-    name: 'createPost',
-    component: PostsView,
+    path: '/groups/:id/create',
+    name: 'post-create',
+    component: GroupView,
     meta: { requiresAuth: true },
   },
   {
     path: '/groups/create',
-    name: 'createGroup',
-    component: PostsView,
+    name: 'group-create',
+    component: GroupView,
     meta: { requiresAuth: true },
   },
 ]

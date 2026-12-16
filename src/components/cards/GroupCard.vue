@@ -16,9 +16,12 @@ defineProps({
         class="w-10 h-10 shrink-0 overflow-hidden rounded-full"
         image-class="w-full h-full object-cover"
       />
-      <span class="text-sm font-semibold text-slate-800 truncate">
+      <RouterLink
+        :to="{ name: 'posts', params: { id: group.id } }"
+        class="text-sm font-semibold text-slate-800 truncate hover:underline"
+      >
         {{ group.name }}
-      </span>
+      </RouterLink>
     </header>
 
     <p

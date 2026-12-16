@@ -16,4 +16,8 @@ export const postsApi = {
   async create(data) {
     return await apiClient.post('/posts', data)
   },
+
+  async update(post_id, params= {}){
+    return apiClient.patch(`/posts/${post_id}`, params);
+  }
 }

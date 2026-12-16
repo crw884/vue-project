@@ -46,26 +46,7 @@ defineProps({
       class="w-full"
     ></audio>
 
-    <footer class="flex flex-row justify-between items-center">
-      <div class="flex items-center gap-2 pt-1 text-sm text-slate-500">
-        <button
-          type="button"
-          class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
-          aria-label="Decrease rating"
-        >
-          −
-        </button>
-        <span class="font-medium text-slate-700 tabular-nums">
-        {{ post.rating }}
-      </span>
-        <button
-          type="button"
-          class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
-          aria-label="Increase rating"
-        >
-          +
-        </button>
-      </div>
+    <footer class="flex flex-row justify-end items-center">
       <span class="font-medium text-slate-700">
         {{ timeAgo(post.created_at) }}
       </span>

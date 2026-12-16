@@ -4,7 +4,10 @@ import { useAuthStore } from "@/stores/auth";
 import LoginModal from "./components/modals/LoginModal.vue";
 import RegisterModal from "./components/modals/RegisterModal.vue";
 import { Image } from "primevue";
-
+import ConfirmDialog from 'primevue/confirmdialog'
+import { Toast } from "primevue";
+import { useAppToast } from '@/composables/useAppToast';
+const toast = useAppToast();
 const authStore = useAuthStore();
 onMounted(() => {
   authStore.checkAuth();
@@ -19,27 +22,30 @@ onMounted(() => {
         <li>
           <router-link
             :to="{ name: 'mainpage' }"
-            class="text-slate-300 font-medium"
+            class="text-slate-300 font-medium items-center flex gap-2"
             active-class="text-white"
           >
+            <span class="pi pi-warehouse pi-fw"/>
             Главная
           </router-link>
         </li>
         <li>
           <router-link
             :to="{ name: 'groups' }"
-            class="text-slate-300 font-medium"
+            class="text-slate-300 font-medium items-center flex gap-2"
             active-class="text-white"
           >
+            <span class="pi pi-users pi-fw"/>
             Группы
           </router-link>
         </li>
         <li>
           <router-link
             :to="{ name: 'users' }"
-            class="text-slate-300 font-medium"
+            class="text-slate-300 font-medium items-center flex gap-2"
             active-class="text-white"
           >
+            <span class="pi pi-address-book pi-fw"/>
             Пользователи
           </router-link>
         </li>
@@ -55,7 +61,7 @@ onMounted(() => {
         <span class="text-sm font-medium text-slate-300 truncate max-w-30 sm:max-w-none">
           {{ authStore.user?.fullName }}
         </span>
-        <button @click="authStore.logout" class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 bg-slate-50 transition hover:bg-slate-100 hover:text-slate-900">
+        <button @click="authStore.logout(); toast.success('Вы успешно вышли из аккаунта.')" class="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 bg-slate-50 transition hover:bg-slate-100 hover:text-slate-900">
           Выйти
         </button>
       </template>
@@ -84,12 +90,8 @@ onMounted(() => {
     @close="authStore.activeModal = null"
     @switch-to-login="authStore.activeModal = 'login'"
   />
-
-<!--  <footer class="p-6 bg-gray-700 w-full">-->
-<!--    <div class="text-center text-slate-400 text-sm">-->
-<!--      Copyright © 2026 SAERMO INC. ВСЕ ПРАВА НАРУШЕНЫ.-->
-<!--    </div>-->
-<!--  </footer>-->
+  <Toast position="bottom-right" />
+  <ConfirmDialog />
 </template>
 
 <style scoped>

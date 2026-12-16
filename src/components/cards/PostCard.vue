@@ -65,7 +65,7 @@ defineProps({
           +
         </button>
       </div>
-      <span :datetime="post.created_at" class="font-medium text-slate-700">
+      <span class="font-medium text-slate-700">
         {{ timeAgo(post.created_at) }}
       </span>
     </footer>

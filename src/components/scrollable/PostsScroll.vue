@@ -56,6 +56,7 @@ onMounted(async () => {
       >
         <PostCard :post="post" />
       </div>
+      <div v-if="!posts.length" class="flex flex-col items-center" >Нет постов</div>
     </template>
   </div>
 </template>

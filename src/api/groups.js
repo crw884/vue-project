@@ -7,5 +7,9 @@ export const groupsApi = {
 
   getById(group_id, params= {}){
     return apiClient.get(`/groups/${group_id}`, { params });
+  },
+
+  delete(group_id, params= {}){
+    return apiClient.delete(`/groups/${group_id}`, { params });
   }
 }

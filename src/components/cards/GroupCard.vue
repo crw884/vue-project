@@ -1,4 +1,3 @@
-<!-- components/GroupCard.vue -->
 <script setup>
 import { Image } from "primevue";
 

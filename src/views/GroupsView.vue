@@ -1,15 +1,16 @@
-<!-- views/GroupsView.vue -->
 <script setup>
-import { onMounted, ref } from "vue";
+import { onMounted, ref, computed } from "vue";
 import GroupCard from "@/components/cards/GroupCard.vue";
 import { groupsApi } from "@/api/groups";
+import SearchInput from "@/components/form/SearchInput.vue";
 
 const groups = ref([]);
+const searchQuery = ref("");
 
 const fetchItems = async () => {
   try {
     const data = await groupsApi.getAll();
-    groups.value = data.sort((a, b) => new Date(b.id) - new Date(a.id));
+    groups.value = data.sort((a, b) => b.id - a.id);
   } catch (e) {
     console.error("Ошибка загрузки групп:", e.message);
   }
@@ -18,22 +19,38 @@ const fetchItems = async () => {
 onMounted(async () => {
   await fetchItems();
 });
+
+const filteredGroups = computed(() => {
+  let result = [...groups.value];
+  if (searchQuery.value.trim() !== "") {
+    const query = searchQuery.value.toLowerCase();
+    result = result.filter((group) =>
+      group.name.toLowerCase().includes(query),
+    );
+  }
+
+  return result;
+});
 </script>
 
 <template>
-  <main class="min-h-screen bg-slate-50 py-6 px-4">
+  <main class="h-full py-6 px-4">
     <div class="max-w-xl mx-auto flex flex-col gap-4">
-      <h1 class="text-xl font-bold text-slate-800">Группы</h1>
+      <search-input v-model="searchQuery" placeholder="Поиск групп..." class="w-full"/>
 
       <template v-if="groups.length">
         <GroupCard
-          v-for="group in groups"
+          v-for="group in filteredGroups"
           :key="group.id"
           :group="group"
         />
       </template>
 
-      <p v-else class="text-center text-slate-500 py-10">
+      <p v-if="groups.length && !filteredGroups.length" class="text-center text-slate-500 py-10">
+        Группы не найдены
+      </p>
+
+      <p v-if="!groups.length" class="text-center text-slate-500 py-10">
         Групп пока нет
       </p>
     </div>

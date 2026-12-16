@@ -85,11 +85,11 @@ onMounted(() => {
     @switch-to-login="authStore.activeModal = 'login'"
   />
 
-  <footer class="p-6 bg-gray-700 w-full">
-    <div class="text-center text-slate-400 text-sm">
-      Copyright © 2026 SAERMO INC. ВСЕ ПРАВА НАРУШЕНЫ.
-    </div>
-  </footer>
+<!--  <footer class="p-6 bg-gray-700 w-full">-->
+<!--    <div class="text-center text-slate-400 text-sm">-->
+<!--      Copyright © 2026 SAERMO INC. ВСЕ ПРАВА НАРУШЕНЫ.-->
+<!--    </div>-->
+<!--  </footer>-->
 </template>
 
 <style scoped>

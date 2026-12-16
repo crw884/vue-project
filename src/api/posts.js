@@ -1,0 +1,15 @@
+import { apiClient } from './http'
+
+export const postsApi = {
+  async getAll(params = {}) {
+    return await apiClient.get('/posts', { params })
+  },
+
+  async getByUser(user_id, params = {}) {
+    return await apiClient.get('/posts', { params: { user_id, ...params } })
+  },
+
+  async getByGroup(group_id, params = {}) {
+    return await apiClient.get('/posts', { params: { group_id, ...params } })
+  },
+}

@@ -34,7 +34,7 @@ export const useAuthStore = defineStore('auth', () => {
   const logout = () => {
     token.value = null
     user.value = null
-    router.push({name: 'catalog'})
+    router.push({name: 'mainpage'})
   }
 
   return {token, user, isAuthenticated, register, login, checkAuth, logout}

@@ -3,7 +3,7 @@ import { onMounted } from "vue";
 import { useAuthStore } from "@/stores/auth";
 import LoginModal from "./components/modals/LoginModal.vue";
 import RegisterModal from "./components/modals/RegisterModal.vue";
-import router from "@/router/index.js";
+import { Image } from "primevue";
 
 const authStore = useAuthStore();
 onMounted(() => {
@@ -12,12 +12,46 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="header fixed top-0 left-0 z-50 flex h-34 w-full">
-    <img alt="logo" src="/logo.png" class="h-32 mt-3 ml-3 sm:inline hidden"/>
-    <!--    PLAYER-->
-
-    <div class="flex flex-row h-6/10 w-full ml-16 mr-16 items-center justify-end gap-2">
+  <div class="header fixed top-0 left-0 z-50 flex h-34 w-full pointer-events-none">
+    <img alt="logo" src="/logo.png" class="h-32 mt-2 ml-3 sm:inline hidden pointer-events-auto"/>
+    <div class="flex ml-10 mr-10 h-6/10 items-center pointer-events-auto">
+      <ul class="flex flex-row gap-5">
+        <li>
+          <router-link
+            :to="{ name: 'mainpage' }"
+            class="text-slate-300 font-medium"
+            active-class="text-white"
+          >
+            Главная
+          </router-link>
+        </li>
+        <li>
+          <router-link
+            :to="{ name: 'groups' }"
+            class="text-slate-300 font-medium"
+            active-class="text-white"
+          >
+            Группы
+          </router-link>
+        </li>
+        <li>
+          <router-link
+            :to="{ name: 'users' }"
+            class="text-slate-300 font-medium"
+            active-class="text-white"
+          >
+            Пользователи
+          </router-link>
+        </li>
+      </ul>
+    </div>
+    <div class="flex flex-row h-6/10 w-full ml-16 mr-16 items-center justify-end gap-2 pointer-events-auto">
       <template v-if="authStore.isAuthenticated">
+        <Image
+          :src="authStore.user?.img"
+          class="w-8 h-8 shrink-0 overflow-hidden rounded-full"
+          image-class="w-full h-full object-cover"
+        />
         <span class="text-sm font-medium text-slate-300 truncate max-w-30 sm:max-w-none">
           {{ authStore.user?.fullName }}
         </span>
@@ -36,7 +70,6 @@ onMounted(() => {
     </div>
 
   </div>
-  <!-- BECAUSE HEADER IS FIXED -->
   <div class="pt-24"></div>
 
   <RouterView/>
@@ -61,6 +94,6 @@ onMounted(() => {
 
 <style scoped>
   .header{
-    background: linear-gradient(to bottom, #003d77ff 59%, #ffffff00 60%, #ffffff00 100%);
+    background: linear-gradient(to bottom, #013567 59%, #ffffff00 60%, #ffffff00 100%);
   }
 </style>

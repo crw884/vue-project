@@ -30,7 +30,6 @@ const toggleMenu = () => {
   isMenuOpen.value = !isMenuOpen.value;
 };
 
-// Закрываем меню при переходе
 watch(() => route.fullPath, closeMenu);
 
 const handleLogout = () => {

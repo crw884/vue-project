@@ -14,7 +14,7 @@ defineProps({
   >
     <header class="flex items-center gap-2.5 sm:gap-3 min-w-0">
       <Image
-        :src="`${baseUrl}${(user.img || 'avatar.jpg').replace(/^\//, '')}`"
+        :src="`${baseUrl}avatar.jpg`"
         class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 overflow-hidden rounded-full"
         image-class="w-full h-full object-cover"
       />

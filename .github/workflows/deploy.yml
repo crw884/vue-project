@@ -21,7 +21,6 @@ jobs:
       - run: npm run build
         env:
           VITE_API_URL: ${{ secrets.VITE_API_URL }}
-          BASE_PATH: /vue-project/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

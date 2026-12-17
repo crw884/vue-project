@@ -79,9 +79,9 @@ const handleDelete = () => {
 
 <template>
   <article
-    class="relative w-full max-w-xl mx-auto flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+    class="relative w-full max-w-xl mx-auto flex flex-col gap-2.5 sm:gap-3 rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 shadow-sm"
   >
-    <div v-if="isOwner" class="absolute right-2 top-2">
+    <div v-if="isOwner" class="absolute right-1.5 top-1.5 sm:right-2 sm:top-2">
       <Button
         icon="pi pi-ellipsis-h"
         rounded
@@ -96,16 +96,16 @@ const handleDelete = () => {
       <Menu ref="menu" id="post-menu" :model="menuItems" popup />
     </div>
 
-    <header class="flex items-center gap-3 pr-10">
+    <header class="flex items-center gap-2.5 sm:gap-3 pr-8 sm:pr-10 min-w-0">
       <Image
         v-if="post.group.img"
         :src="post.group.img"
-        class="w-10 h-10 shrink-0 overflow-hidden rounded-full"
+        class="w-8 h-8 sm:w-10 sm:h-10 shrink-0 overflow-hidden rounded-full"
         image-class="w-full h-full object-cover"
       />
       <RouterLink
         :to="{ name: 'posts', params: { id: post.group.id } }"
-        class="text-sm font-semibold text-slate-800 truncate hover:underline"
+        class="text-sm font-semibold text-slate-800 truncate hover:underline min-w-0"
       >
         {{ post.group.name }}
       </RouterLink>
@@ -113,7 +113,7 @@ const handleDelete = () => {
 
     <p
       v-if="post.text"
-      class="text-slate-700 leading-relaxed break-words whitespace-pre-line"
+      class="text-sm sm:text-base text-slate-700 leading-relaxed break-words whitespace-pre-line"
     >
       {{ post.text }}
     </p>
@@ -122,16 +122,16 @@ const handleDelete = () => {
       v-if="post.img"
       :src="post.img"
       alt=""
-      class="w-full overflow-hidden rounded-xl"
+      class="w-full overflow-hidden rounded-lg sm:rounded-xl"
       image-class="w-full h-auto object-cover"
       preview
     />
 
-    <footer class="flex flex-row justify-between items-center">
-      <span class="font-light text-slate-700 opacity-50">
+    <footer class="flex flex-row justify-between items-center gap-2 text-xs sm:text-sm">
+      <span class="font-light text-slate-700 opacity-50 truncate min-w-0">
         {{ post.user.fullName }}
       </span>
-      <span class="font-medium text-slate-700">
+      <span class="font-medium text-slate-700 shrink-0">
         {{ timeAgo(post.created_at) }}
       </span>
     </footer>

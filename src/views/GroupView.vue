@@ -5,7 +5,7 @@ import PostsScroll from "@/components/scrollable/PostsScroll.vue";
 import { groupsApi } from "@/api/groups";
 import GroupCard from "@/components/cards/GroupCard.vue";
 import GroupCardSkeletonLoader from "@/components/skeletons/GroupCardSkeletonLoader.vue";
-import Button from'primevue/button'
+import Button from 'primevue/button'
 import router from "@/router";
 import { useAuthStore } from "@/stores/auth.js";
 import EditGroupModal from "@/components/modals/EditGroupModal.vue";
@@ -49,24 +49,33 @@ const handleDeleted = () => {
 </script>
 
 <template>
-  <div class="flex justify-center items-center w-full">
-    <div class="flex flex-row w-2/3 gap-3 items-start">
-      <div class="flex-1 min-w-0">
+  <div class="flex justify-center items-start w-full py-4 px-3 sm:py-6 sm:px-4 md:py-8 md:px-6">
+    <div class="flex flex-col-reverse md:flex-row w-full max-w-md sm:max-w-xl md:max-w-3xl lg:max-w-5xl gap-3 sm:gap-4 md:gap-5 items-stretch md:items-start">
+
+      <div class="flex-1 min-w-0 w-full">
         <posts-scroll :group_id="groupId" class="w-full" />
       </div>
-      <div v-if="loading" class="basis-1/3 shrink-0 min-w-0">
-        <group-card-skeleton-loader  />
+      <p class="flex md:hidden justify-center w-full">Посты</p>
+      <div v-if="loading" class="w-full md:basis-1/3 md:shrink-0 min-w-0">
+        <group-card-skeleton-loader />
       </div>
-      <div v-else class="basis-1/3 shrink-0 min-w-0 gap-3 flex flex-col">
-        <GroupCard :group="group"/>
+      <div v-else class="w-full md:basis-1/3 md:shrink-0 min-w-0 gap-3 flex flex-col">
+        <GroupCard :group="group" />
+
         <div
-          class="flex flex-row gap-3"
+          class="flex flex-col sm:flex-row gap-2 sm:gap-3"
           v-if="authStore.user?.id === group?.user?.id"
         >
-          <Button class="w-full" label="Добавить пост" @click="handleCreatePost"></Button>
           <Button
-            class="w-full"
+            class="w-full sm:flex-1 py-3 sm:py-2"
+            label="Добавить пост"
+            icon="pi pi-plus"
+            @click="handleCreatePost"
+          />
+          <Button
+            class="w-full sm:flex-1 py-3 sm:py-2"
             label="Редактировать"
+            icon="pi pi-pencil"
             severity="info"
             @click="isEditModalOpen = true"
           />

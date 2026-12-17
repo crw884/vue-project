@@ -44,11 +44,21 @@ const filteredGroups = computed(() => {
 </script>
 
 <template>
-  <main class="h-full py-6 px-4">
-    <div class="max-w-xl mx-auto flex flex-col gap-4">
-      <div class="w-full flex flex-row gap-2 items-center">
-        <search-input v-model="searchQuery" placeholder="Поиск групп..." class="w-full" />
-        <Button v-if="authStore.isAuthenticated" class="w-1/3 h-2/3" label="Создать группу" @click="router.push({name: 'group-create'})"></Button>
+  <main class="h-full py-4 px-3 sm:py-6 sm:px-4 md:py-8 md:px-6">
+    <div class="max-w-md sm:max-w-xl md:max-w-2xl lg:max-w-xl mx-auto flex flex-col gap-3 sm:gap-4 md:gap-5">
+      <div class="w-full flex flex-col sm:flex-row gap-2 sm:gap-3 items-stretch sm:items-center">
+        <search-input
+          v-model="searchQuery"
+          placeholder="Поиск групп..."
+          class="w-full sm:flex-1 text-base sm:text-sm"
+        />
+        <Button
+          v-if="authStore.isAuthenticated"
+          class="w-full sm:w-auto sm:shrink-0 py-3 sm:py-2 whitespace-nowrap"
+          label="Создать группу"
+          icon="pi pi-plus"
+          @click="router.push({ name: 'group-create' })"
+        />
       </div>
 
       <template v-if="loading">
@@ -64,11 +74,17 @@ const filteredGroups = computed(() => {
           />
         </template>
 
-        <p v-if="groups.length && !filteredGroups.length" class="text-center text-slate-500 py-10">
+        <p
+          v-if="groups.length && !filteredGroups.length"
+          class="text-center text-slate-500 py-8 sm:py-10 text-sm sm:text-base"
+        >
           Группы не найдены
         </p>
 
-        <p v-if="!groups.length" class="text-center text-slate-500 py-10">
+        <p
+          v-if="!groups.length"
+          class="text-center text-slate-500 py-8 sm:py-10 text-sm sm:text-base"
+        >
           Групп пока нет
         </p>
       </template>

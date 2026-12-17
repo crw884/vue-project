@@ -28,7 +28,7 @@ const submit = async () => {
   try {
     const group = await groupsApi.create(form.value);
     emit("created", group);
-    form.value = { name: "", description: ""};
+    form.value = { name: "", description: "", user_id: authStore.user.id };
   } catch (e) {
     error.value = e.message;
   } finally {
@@ -39,11 +39,15 @@ const submit = async () => {
 </script>
 
 <template>
-  <div class="flex items-center justify-center p-4">
-    <form @submit.prevent="submit" class="flex flex-col gap-4 w-full max-w-md">
+  <div class="flex items-start sm:items-center justify-center p-4 sm:p-6 md:p-8">
+    <form
+      @submit.prevent="submit"
+      class="flex flex-col gap-4 sm:gap-5 w-full max-w-sm sm:max-w-md md:max-w-lg"
+    >
       <InputText
         v-model="form.name"
         placeholder="Название группы"
+        class="w-full text-base sm:text-sm"
         :invalid="!!error && !form.name.trim()"
       />
 
@@ -52,9 +56,10 @@ const submit = async () => {
         rows="3"
         placeholder="Описание"
         autoResize
+        class="w-full text-base sm:text-sm"
       />
 
-      <Message v-if="error" severity="error" :closable="false">
+      <Message v-if="error" severity="error" :closable="false" class="text-sm sm:text-base">
         {{ error }}
       </Message>
 
@@ -64,6 +69,7 @@ const submit = async () => {
         icon="pi pi-plus"
         :loading="loading"
         :disabled="!form.name.trim() || loading"
+        class="w-full sm:w-2/5 sm:self-end py-3 sm:py-2"
       />
     </form>
   </div>

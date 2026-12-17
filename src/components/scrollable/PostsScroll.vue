@@ -17,9 +17,9 @@ const fetchItems = async () => {
   try {
     let data;
     if (props.group_id) {
-      data = await postsApi.getByGroup(props.group_id,{ _relations: "groups,users" });
+      data = await postsApi.getByGroup(props.group_id, { _relations: "groups,users" });
     } else if (props.user_id) {
-      data = await postsApi.getByUser(props.user_id,{ _relations: "groups,users" });
+      data = await postsApi.getByUser(props.user_id, { _relations: "groups,users" });
     } else {
       data = await postsApi.getAll({ _relations: "groups,users" });
     }
@@ -47,14 +47,14 @@ const onPostDeleted = (postId) => {
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 mb-10 w-full">
+  <div class="flex flex-col gap-3 sm:gap-4 mb-8 sm:mb-10 w-full">
     <template v-if="loading">
       <div
         v-for="n in 3"
         :key="`skeleton-${n}`"
-        class="flex flex-col items-center"
+        class="flex flex-col items-center w-full"
       >
-        <post-card-skeleton-loader />
+        <post-card-skeleton-loader class="w-full" />
       </div>
     </template>
 
@@ -62,15 +62,18 @@ const onPostDeleted = (postId) => {
       <div
         v-for="post in posts"
         :key="post.id"
-        class="flex flex-col items-center"
+        class="flex flex-col items-center w-full"
       >
         <PostCard
           :post="post"
+          class="w-full"
           @updated="onPostUpdated"
           @deleted="onPostDeleted"
         />
       </div>
-      <div v-if="!posts.length" class="flex flex-col items-center">Нет постов</div>
+      <div v-if="!posts.length" class="flex flex-col items-center py-8 sm:py-10 text-sm sm:text-base text-slate-500">
+        Нет постов
+      </div>
     </template>
   </div>
 </template>

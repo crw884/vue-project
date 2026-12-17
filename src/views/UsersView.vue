@@ -25,9 +25,11 @@ onMounted(async () => {
 </script>
 
 <template>
-  <main class="py-6 px-4">
-    <div class="max-w-xl mx-auto flex flex-col gap-4">
-      <h1 class="text-xl font-bold text-slate-800">Пользователи</h1>
+  <main class="py-4 px-3 sm:py-6 sm:px-4 md:py-8 md:px-6">
+    <div class="max-w-md sm:max-w-xl md:max-w-2xl lg:max-w-3xl mx-auto flex flex-col gap-3 sm:gap-4 md:gap-5">
+      <h1 class="text-lg block md:hidden sm:text-xl md:text-2xl font-bold text-slate-800">
+        Пользователи
+      </h1>
 
       <template v-if="loading">
         <UserCardSkeletonLoader v-for="n in 4" :key="`skeleton-${n}`" />
@@ -42,7 +44,7 @@ onMounted(async () => {
           />
         </template>
 
-        <p v-else class="text-center text-slate-500 py-10">
+        <p v-else class="text-center text-slate-500 py-8 sm:py-10 text-sm sm:text-base">
           Пользователей пока нет
         </p>
       </template>

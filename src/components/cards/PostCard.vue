@@ -1,28 +1,114 @@
 <script setup>
+import { computed, ref } from "vue";
 import { Image } from "primevue";
-import { timeAgo } from '@/utils/timeAgo'
+import Button from "primevue/button";
+import Menu from "primevue/menu";
+import { timeAgo } from "@/utils/timeAgo";
+import { useAuthStore } from "@/stores/auth";
+import { useConfirm } from "primevue/useconfirm";
+import { postsApi } from "@/api/posts";
+import EditPostModal from "@/components/modals/EditPostModal.vue";
 
-const baseUrl = import.meta.env.BASE_URL
-
-defineProps({
+const props = defineProps({
   post: Object,
 });
+const emit = defineEmits(["updated", "deleted"]);
+
+const authStore = useAuthStore();
+const confirm = useConfirm();
+const isEditModalOpen = ref(false);
+const menu = ref(null);
+
+const isOwner = computed(() => {
+  const userId = authStore.user?.id;
+  return (
+    userId != null &&
+    props.post.user.id != null &&
+    Number(userId) === Number(props.post.user.id)
+  );
+});
+
+const menuItems = computed(() => [
+  {
+    label: "Редактировать",
+    icon: "pi pi-pencil",
+    command: () => {
+      isEditModalOpen.value = true;
+    },
+  },
+  {
+    label: "Удалить",
+    icon: "pi pi-trash",
+    command: () => handleDelete(),
+  },
+]);
+
+const toggleMenu = (event) => {
+  menu.value.toggle(event);
+};
+
+const handleUpdated = (updated) => {
+  emit("updated", updated);
+};
+
+const handleDelete = () => {
+  confirm.require({
+    message: "Удалить этот пост?",
+    header: "Подтверждение удаления",
+    icon: "pi pi-exclamation-triangle",
+    rejectProps: {
+      label: "Отмена",
+      severity: "secondary",
+      outlined: true,
+    },
+    acceptProps: {
+      label: "Удалить",
+      severity: "danger",
+    },
+    accept: async () => {
+      try {
+        await postsApi.delete(props.post.id);
+        emit("deleted", props.post.id);
+      } catch (e) {
+        console.error("Ошибка удаления поста:", e.message);
+      }
+    },
+  });
+};
 </script>
 
 <template>
   <article
-    class="w-full max-w-xl mx-auto flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+    class="relative w-full max-w-xl mx-auto flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
   >
-    <header class="flex items-center gap-3">
+    <div v-if="isOwner" class="absolute right-2 top-2">
+      <Button
+        icon="pi pi-ellipsis-h"
+        rounded
+        text
+        severity="secondary"
+        size="small"
+        aria-label="Действия с постом"
+        aria-haspopup="true"
+        aria-controls="post-menu"
+        @click="toggleMenu"
+      />
+      <Menu ref="menu" id="post-menu" :model="menuItems" popup />
+    </div>
+
+    <header class="flex items-center gap-3 pr-10">
       <Image
         v-if="post.group.img"
-        :src="`${baseUrl}${post.group.img.replace(/^\//, '')}`"
+        :src="post.group.img"
         class="w-10 h-10 shrink-0 overflow-hidden rounded-full"
         image-class="w-full h-full object-cover"
       />
-      <span class="text-sm font-semibold text-slate-800 truncate">
+      <RouterLink
+        :to="{ name: 'posts', params: { id: post.group.id } }"
+        class="text-sm font-semibold text-slate-800 truncate hover:underline"
+      >
         {{ post.group.name }}
-      </span>
+      </RouterLink>
     </header>
 
     <p
@@ -34,24 +120,27 @@ defineProps({
 
     <Image
       v-if="post.img"
-      :src="`${baseUrl}${post.img.replace(/^\//, '')}`"
+      :src="post.img"
       alt=""
       class="w-full overflow-hidden rounded-xl"
       image-class="w-full h-auto object-cover"
       preview
     />
 
-    <audio
-      v-if="post.audio"
-      :src="`${baseUrl}${post.audio.replace(/^\//, '')}`"
-      controls
-      class="w-full"
-    ></audio>
-
-    <footer class="flex flex-row justify-end items-center">
+    <footer class="flex flex-row justify-between items-center">
+      <span class="font-light text-slate-700 opacity-50">
+        {{ post.user.fullName }}
+      </span>
       <span class="font-medium text-slate-700">
         {{ timeAgo(post.created_at) }}
       </span>
     </footer>
+
+    <EditPostModal
+      :isOpen="isEditModalOpen"
+      :post="post"
+      @close="isEditModalOpen = false"
+      @updated="handleUpdated"
+    />
   </article>
 </template>

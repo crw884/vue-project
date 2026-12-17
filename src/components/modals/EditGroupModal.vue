@@ -16,6 +16,7 @@ const confirm = useConfirm();
 const name = ref("");
 const description = ref("");
 const isPrivate = ref(false);
+const image = ref("");
 const error = ref("");
 const isLoading = ref(false);
 
@@ -26,6 +27,7 @@ watch(
       name.value = group.name ?? "";
       description.value = group.description ?? "";
       isPrivate.value = Boolean(group.isPrivate);
+      image.value = group.image ?? "";
       error.value = "";
     }
   },
@@ -45,6 +47,7 @@ const onSubmit = async () => {
       name: name.value,
       description: description.value,
       is_private: isPrivate.value,
+      img: image.value,
     });
     emit("updated", updated);
     handleClose();
@@ -103,6 +106,22 @@ const handleDelete = () => {
         type="text"
         placeholder="Описание группы"
       />
+
+      <v-input
+        labelText="Ссылка на картинку"
+        v-model="image"
+        type="url"
+        placeholder="https://example.com/image.jpg"
+      />
+
+      <div v-if="image" class="mt-2">
+        <img
+          :src="image"
+          alt="Предпросмотр"
+          class="h-32 w-full rounded-xl object-cover border border-slate-200"
+          @error="(e) => (e.target.style.display = 'none')"
+        />
+      </div>
 
       <label class="flex items-center gap-2 cursor-pointer select-none">
         <input

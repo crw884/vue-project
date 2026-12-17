@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import { useRoute } from "vue-router";
 import InputText from "primevue/inputtext";
 import Textarea from "primevue/textarea";
@@ -7,6 +7,7 @@ import Message from "primevue/message";
 import Button from "primevue/button";
 import { postsApi } from "@/api/posts";
 import router from "@/router/index.js";
+import { getImageUrlError } from "@/utils/imgValidator";
 
 const route = useRoute();
 const emit = defineEmits(["created"]);
@@ -14,15 +15,25 @@ const emit = defineEmits(["created"]);
 const form = ref({
   text: "",
   img: "",
-  audio: "",
 });
 
 const loading = ref(false);
 const error = ref("");
 
+const imgError = computed(() => getImageUrlError(form.value.img));
+
+const isFormValid = computed(() => {
+  return !!form.value.text.trim() && !imgError.value;
+});
+
 const submit = async () => {
   if (!form.value.text.trim()) {
     error.value = "Введите текст поста";
+    return;
+  }
+
+  if (imgError.value) {
+    error.value = imgError.value;
     return;
   }
 
@@ -33,12 +44,12 @@ const submit = async () => {
     const post = await postsApi.create({
       ...form.value,
       user_id: route.query.user_id ? Number(route.query.user_id) : null,
-      group_id: route.params.id ? Number(route.params.id ) : null,
+      group_id: route.params.id ? Number(route.params.id) : null,
       created_at: new Date().toISOString(),
       rating: 0
     });
     emit("created", post);
-    form.value = { text: "", img: "", audio: "" };
+    form.value = { text: "", img: "" };
   } catch (e) {
     error.value = e.message;
   } finally {
@@ -59,15 +70,16 @@ const submit = async () => {
         :invalid="!!error && !form.text.trim()"
       />
 
-      <InputText
-        v-model="form.img"
-        placeholder="Ссылка на изображение (URL)"
-      />
-
-      <InputText
-        v-model="form.audio"
-        placeholder="Ссылка на аудио (URL)"
-      />
+      <div class="flex flex-col gap-1">
+        <InputText
+          v-model="form.img"
+          placeholder="Ссылка на изображение (URL)"
+          :invalid="!!imgError"
+        />
+        <Message v-if="imgError" severity="error" :closable="false" variant="simple">
+          {{ imgError }}
+        </Message>
+      </div>
 
       <Message v-if="error" severity="error" :closable="false">
         {{ error }}
@@ -78,7 +90,7 @@ const submit = async () => {
         label="Создать"
         icon="pi pi-plus"
         :loading="loading"
-        :disabled="!form.text.trim()"
+        :disabled="!isFormValid"
       />
     </form>
   </div>

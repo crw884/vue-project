@@ -17,7 +17,7 @@ const loading = ref(true);
 const fetchItems = async () => {
   loading.value = true;
   try {
-    const data = await groupsApi.getAll();
+    const data = await groupsApi.getAll({ _relations: "users" });
     groups.value = data.sort((a, b) => b.id - a.id);
   } catch (e) {
     console.error("Ошибка загрузки групп:", e.message);
@@ -50,7 +50,6 @@ const filteredGroups = computed(() => {
         <search-input v-model="searchQuery" placeholder="Поиск групп..." class="w-full" />
         <Button v-if="authStore.isAuthenticated" class="w-1/3 h-2/3" label="Создать группу" @click="router.push({name: 'group-create'})"></Button>
       </div>
-
 
       <template v-if="loading">
         <group-card-skeleton-loader v-for="n in 3" :key="`skeleton-${n}`" />

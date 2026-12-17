@@ -19,5 +19,9 @@ export const postsApi = {
 
   async update(post_id, params= {}){
     return apiClient.patch(`/posts/${post_id}`, params);
+  },
+
+  async delete(id) {
+    return await apiClient.delete(`/posts/${id}`)
   }
 }

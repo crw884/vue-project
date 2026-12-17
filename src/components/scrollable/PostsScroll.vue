@@ -17,11 +17,11 @@ const fetchItems = async () => {
   try {
     let data;
     if (props.group_id) {
-      data = await postsApi.getByGroup(props.group_id,{ _relations: "groups" });
+      data = await postsApi.getByGroup(props.group_id,{ _relations: "groups,users" });
     } else if (props.user_id) {
-      data = await postsApi.getByUser(props.user_id,{ _relations: "groups" });
+      data = await postsApi.getByUser(props.user_id,{ _relations: "groups,users" });
     } else {
-      data = await postsApi.getAll({ _relations: "groups" });
+      data = await postsApi.getAll({ _relations: "groups,users" });
     }
     posts.value = data.sort((a, b) => b.id - a.id);
   } catch (e) {
@@ -34,6 +34,16 @@ const fetchItems = async () => {
 onMounted(async () => {
   await fetchItems();
 });
+
+const onPostUpdated = (updated) => {
+  if (!updated?.id) return;
+  const i = posts.value.findIndex((p) => p.id === updated.id);
+  if (i !== -1) posts.value[i] = { ...posts.value[i], ...updated };
+};
+
+const onPostDeleted = (postId) => {
+  posts.value = posts.value.filter((p) => p.id !== postId);
+};
 </script>
 
 <template>
@@ -54,9 +64,13 @@ onMounted(async () => {
         :key="post.id"
         class="flex flex-col items-center"
       >
-        <PostCard :post="post" />
+        <PostCard
+          :post="post"
+          @updated="onPostUpdated"
+          @deleted="onPostDeleted"
+        />
       </div>
-      <div v-if="!posts.length" class="flex flex-col items-center" >Нет постов</div>
+      <div v-if="!posts.length" class="flex flex-col items-center">Нет постов</div>
     </template>
   </div>
 </template>

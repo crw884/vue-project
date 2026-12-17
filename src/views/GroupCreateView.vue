@@ -7,10 +7,13 @@ import Message from "primevue/message";
 import Button from "primevue/button";
 import { groupsApi } from "@/api/groups";
 import router from "@/router/index.js";
+import { useAuthStore } from "@/stores/auth.js";
+
+const authStore = useAuthStore();
 
 const emit = defineEmits(["created"]);
 
-const form = ref({ name: "", description: "", is_private: false });
+const form = ref({ name: "", description: "", is_private: false, user_id: authStore.user.id});
 const loading = ref(false);
 const error = ref("");
 

@@ -15,7 +15,6 @@ const confirm = useConfirm();
 
 const name = ref("");
 const description = ref("");
-const isPrivate = ref(false);
 const image = ref("");
 const error = ref("");
 const isLoading = ref(false);
@@ -26,7 +25,6 @@ watch(
     if (open && group) {
       name.value = group.name ?? "";
       description.value = group.description ?? "";
-      isPrivate.value = Boolean(group.isPrivate);
       image.value = group.image ?? "";
       error.value = "";
     }
@@ -46,7 +44,6 @@ const onSubmit = async () => {
     const updated = await groupsApi.update(props.group.id, {
       name: name.value,
       description: description.value,
-      is_private: isPrivate.value,
       img: image.value,
     });
     emit("updated", updated);
@@ -122,15 +119,6 @@ const handleDelete = () => {
           @error="(e) => (e.target.style.display = 'none')"
         />
       </div>
-
-      <label class="flex items-center gap-2 cursor-pointer select-none">
-        <input
-          type="checkbox"
-          v-model="isPrivate"
-          class="h-4 w-4 rounded border-slate-300 text-red-500 focus:ring-red-400"
-        />
-        <span class="text-sm font-medium text-slate-700">Приватная группа</span>
-      </label>
 
       <div v-if="error" class="rounded-lg bg-red-50 p-3 text-sm text-red-600">
         {{ error }}

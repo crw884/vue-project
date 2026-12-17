@@ -8,7 +8,7 @@ defineProps({
         required: true,
         default: "text",
         validator(value) {
-            return ["email", "text", "password"].includes(value);
+            return ["email", "text", "password", "url"].includes(value);
         },
     },
 });

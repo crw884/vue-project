@@ -22,6 +22,6 @@ export const postsApi = {
   },
 
   async delete(id) {
-    return await apiClient.delete(`/posts/${id}`)
+    return await apiClient.delete(`/posts/${id}`, {responseType: 'text'})
   }
 }

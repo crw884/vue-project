@@ -14,7 +14,7 @@ export const groupsApi = {
   },
 
   async delete(group_id, params= {}){
-    return await apiClient.delete(`/groups/${group_id}`, { params });
+    return await apiClient.delete(`/groups/${group_id}`, {responseType: 'text'});
   },
 
   async update(group_id, params= {}){

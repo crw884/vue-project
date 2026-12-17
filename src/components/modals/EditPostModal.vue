@@ -71,12 +71,15 @@ const onSubmit = async () => {
     </div>
 
     <form @submit.prevent="onSubmit" class="space-y-4">
-      <v-input
-        labelText="Текст"
-        v-model="text"
-        type="text"
-        placeholder="Текст поста"
-      />
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-medium text-slate-700">Текст</label>
+        <textarea
+          v-model="text"
+          rows="4"
+          placeholder="Текст поста"
+          class="w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 shadow-sm outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100"
+        />
+      </div>
 
       <div>
         <v-input
@@ -89,6 +92,7 @@ const onSubmit = async () => {
           {{ imgError }}
         </p>
       </div>
+
       <p v-if="img">Предпросмотр</p>
       <div v-if="img && !imgError" class="overflow-hidden rounded-xl border border-slate-200">
         <img :src="img" alt="Предпросмотр" class="w-full h-40 object-cover" />

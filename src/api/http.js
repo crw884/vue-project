@@ -18,7 +18,12 @@ apiClient.interceptors.request.use((config) => {
 });
 
 apiClient.interceptors.response.use(
-  (response) => response.data,
+  (response) => {
+    if (response.status === 204) {
+      return null;
+    }
+    return response.data;
+  },
   (error) => {
     const message =
       error.response?.data?.message || error.message || "Ошибка соединения с сервером";

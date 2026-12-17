@@ -2,7 +2,7 @@ const IMAGE_EXT = /\.(png|jpe?g|gif|webp|avif|svg|bmp|ico)(\?.*)?$/i;
 const DOMAIN_RE = /^([a-z0-9-]+\.)+[a-z]{2,}$/i;
 
 export const isValidImageUrl = (value, { requireImageExt = false } = {}) => {
-  if (!value) return true; // поле необязательное
+  if (!value) return true;
   if (typeof value !== "string") return false;
   if (value.length > 2048) return false;
   if (/\s/.test(value)) return false;

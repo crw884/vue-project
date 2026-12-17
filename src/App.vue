@@ -38,6 +38,13 @@ const handleLogout = () => {
   closeMenu();
 };
 
+const handleLogin = () => {
+  authStore.activeModal = null
+  if (authStore.isAuthenticated) {
+    toast.success('Вы успешно вошли в аккаунт.');
+  }
+}
+
 const openLogin = () => {
   authStore.activeModal = 'login';
   closeMenu();
@@ -61,7 +68,7 @@ onMounted(() => {
       class="hidden sm:block h-20 lg:h-32 mt-1 sm:mt-2 ml-3 pointer-events-auto"
     />
 
-    <div class="hidden lg:flex ml-10 mr-10 h-3/5 items-center pointer-events-auto">
+    <div class="hidden sm:flex ml-10 mr-10 h-3/5 items-center pointer-events-auto">
       <ul class="flex flex-row gap-5">
         <li v-for="link in navLinks" :key="link.name">
           <router-link
@@ -109,15 +116,14 @@ onMounted(() => {
         </button>
       </template>
 
-      <!-- Бургер (только < lg) -->
       <button
         @click="toggleMenu"
-        class="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg text-slate-200 hover:bg-slate-700/50 transition"
+        class="sm:hidden flex items-center justify-center w-10 h-10 rounded-lg text-slate-200 hover:bg-slate-700/50 transition"
         :aria-expanded="isMenuOpen"
         aria-controls="mobile-menu"
         aria-label="Меню"
       >
-        <span :class="[isMenuOpen ? 'pi pi-times' : 'pi pi-bars', 'text-xl']" />
+        <span :class="[isMenuOpen ? 'pi pi-times' : 'pi pi-bars', 'text-3xl']" />
       </button>
     </div>
   </div>
@@ -193,7 +199,7 @@ onMounted(() => {
 
   <LoginModal
     :isOpen="authStore.activeModal === 'login'"
-    @close="authStore.activeModal = null"
+    @close="handleLogin"
     @switch-to-register="authStore.activeModal = 'register'"
   />
   <RegisterModal
@@ -208,14 +214,5 @@ onMounted(() => {
 <style scoped>
 .header {
   background: linear-gradient(to bottom, #013567 59%, #ffffff00 60%, #ffffff00 100%);
-}
-
-.mobile-menu-enter-active,
-.mobile-menu-leave-active {
-  transition: opacity 0.2s ease;
-}
-.mobile-menu-enter-from,
-.mobile-menu-leave-to {
-  opacity: 0;
 }
 </style>

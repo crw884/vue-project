@@ -23,7 +23,7 @@ const fetchItems = async () => {
     } else {
       data = await postsApi.getAll({ _relations: "groups,users" });
     }
-    posts.value = data.sort((a, b) => b.id - a.id);
+    posts.value = data.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
   } catch (e) {
     console.error("Ошибка загрузки постов:", e.message);
   } finally {

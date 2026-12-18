@@ -1,6 +1,14 @@
-# vue-project
+# vue-project 
 
-Simple project on Vue
+## stack:
+- Vue 3 (composition API)
+- Vite
+- Vue router
+- Pinia + pinia-persistedstate
+- TailwindCSS
+- PrimeVue + prime-icons
+- Axios
+- mokky.dev
 
 ## Project Setup
 

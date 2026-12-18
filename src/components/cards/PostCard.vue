@@ -75,6 +75,17 @@ const handleDelete = () => {
     },
   });
 };
+
+const isExpanded = ref(false);
+const TRUNCATE_LENGTH = 150;
+
+const isLongText = computed(() => (props.post.text?.length ?? 0) > TRUNCATE_LENGTH);
+
+const displayedText = computed(() => {
+  const text = props.post.text ?? "";
+  if (isExpanded.value || !isLongText.value) return text;
+  return text.slice(0, TRUNCATE_LENGTH).trimEnd() + "…";
+});
 </script>
 
 <template>
@@ -115,7 +126,17 @@ const handleDelete = () => {
       v-if="post.text"
       class="text-sm sm:text-base text-slate-700 leading-relaxed break-words whitespace-pre-line"
     >
-      {{ post.text }}
+      {{ displayedText }}
+      <span
+        v-if="isLongText && !isExpanded"
+        role="button"
+        tabindex="0"
+        class="inline text-blue-600 hover:underline cursor-pointer"
+        @click="isExpanded = true"
+        @keydown.enter="isExpanded = true"
+      >
+        читать далее
+      </span>
     </p>
 
     <Image

@@ -5,6 +5,7 @@ import GroupCardSkeletonLoader from "@/components/skeletons/GroupCardSkeletonLoa
 import { groupsApi } from "@/api/groups";
 import SearchInput from "@/components/form/SearchInput.vue";
 import Button from "primevue/button";
+import Menu from "primevue/menu";
 import router from "@/router";
 import { useAuthStore } from "@/stores/auth.js";
 
@@ -13,6 +14,29 @@ const authStore = useAuthStore();
 const groups = ref([]);
 const searchQuery = ref("");
 const loading = ref(true);
+
+const sort = ref("default");
+const sortMenu = ref(null);
+
+const sortOptions = [
+  { value: "default", label: "По умолчанию" },
+  { value: "name-asc", label: "Название (А-Я)" },
+  { value: "name-desc", label: "Название (Я-А)" },
+];
+
+const sortMenuItems = computed(() =>
+  sortOptions.map((opt) => ({
+    label: opt.label,
+    icon: sort.value === opt.value ? "pi pi-check" : undefined,
+    command: () => {
+      sort.value = opt.value;
+    },
+  }))
+);
+
+const toggleSortMenu = (event) => {
+  sortMenu.value.toggle(event);
+};
 
 const fetchItems = async () => {
   loading.value = true;
@@ -32,11 +56,18 @@ onMounted(async () => {
 
 const filteredGroups = computed(() => {
   let result = [...groups.value];
+
   if (searchQuery.value.trim() !== "") {
     const query = searchQuery.value.toLowerCase();
     result = result.filter((group) =>
       group.name.toLowerCase().includes(query),
     );
+  }
+
+  if (sort.value === "name-asc") {
+    result.sort((a, b) => a.name.localeCompare(b.name, "ru"));
+  } else if (sort.value === "name-desc") {
+    result.sort((a, b) => b.name.localeCompare(a.name, "ru"));
   }
 
   return result;
@@ -52,6 +83,19 @@ const filteredGroups = computed(() => {
           placeholder="Поиск групп..."
           class="w-full sm:flex-1 text-base sm:text-sm"
         />
+
+        <Button
+          icon="pi pi-sort-alt"
+          severity="secondary"
+          outlined
+          aria-label="Сортировка"
+          aria-haspopup="true"
+          aria-controls="sort-menu"
+          class="w-full sm:w-11 sm:h-10 sm:shrink-0 justify-center"
+          @click="toggleSortMenu"
+        />
+        <Menu ref="sortMenu" id="sort-menu" :model="sortMenuItems" popup />
+
         <Button
           v-if="authStore.isAuthenticated"
           class="w-full sm:w-auto sm:shrink-0 py-3 sm:py-2 whitespace-nowrap"
